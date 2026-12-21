@@ -1,20 +1,41 @@
-<script src="script.js"></script>
-<link rel="stylesheet" type="text/css" href="style.css">
-<canvas id="canvas"></canvas>
-<div id="controls">
-	<div id="container">
-		<input type="file" id="audio_file" accept="audio/*" />
-		<select id="hor_align" class="select-style">
-			<option value="left">Left</option>
-			<option value="middle">Middle</option>
-			<option value="right">Right</option>
-		</select>
-		<br>
-		<select id="vert_align" class="select-style">
-			<option value="top">Top</option>
-			<option value="middle">Middle</option>
-			<option value="bottom">Bottom</option>
-		</select>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Music Visualizer</title>
+	<meta name="description" content="Play a song from your device and watch it move.">
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<canvas id="canvas" aria-hidden="true"></canvas>
+	<div id="controls">
+		<div id="container">
+			<label class="button">
+				Choose a song
+				<input type="file" id="audio_file" accept="audio/*">
+			</label>
+			<label>
+				Horizontal
+				<select id="hor_align">
+					<option value="left">Left</option>
+					<option value="middle" selected>Middle</option>
+					<option value="right">Right</option>
+				</select>
+			</label>
+			<label>
+				Vertical
+				<select id="vert_align">
+					<option value="top">Top</option>
+					<option value="middle" selected>Middle</option>
+					<option value="bottom">Bottom</option>
+				</select>
+			</label>
+			<button type="button" id="fullscreen" class="button">Full screen</button>
+		</div>
+		<p id="message" role="status">Choose a song, or drop one here. It stays on your device.</p>
+		<audio id="audio" controls></audio>
 	</div>
-	<audio id="audio" controls></audio>
-</div>
+</body>
+</html>
