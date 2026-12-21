@@ -1,61 +1,88 @@
-body {
-  background-color: black;
-}
+* { box-sizing: border-box; }
 
-audio {
-  position: fixed;
-  left: 10px;
-  bottom: 10px;
-  width: calc(100% - 20px);
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font: 15px/1.4 system-ui, sans-serif;
 }
 
 #canvas {
   position: fixed;
-  left: 0;
-  top: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
 
+#controls { transition: opacity 0.4s; }
+.idle { cursor: none; }
+.idle #controls { opacity: 0; }
+
 #container {
   position: fixed;
-  top: 10px;
-  right: 10px;
-  border-radius: 25px;
-  display: block;
-  margin: 20px;
-  padding: 20px;
-  background-color: #101010;
-  display:inline-block;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  gap: 12px;
+  width: 210px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #101010e6;
 }
 
-#controls {
-  z-index: 100;
-  opacity: 0.0;
+#container label:not(.button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-#controls:hover {
-  opacity: 1.0;
+.button, select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #222;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.button { text-align: center; }
+.button:hover, select:hover { background: #333; }
+label.button { border-color: #ff5a32; background: #b93213; }
+label.button:hover { background: #cf3b18; }
+[hidden] { display: none; }
+
+/* Invisible but still reachable by keyboard */
+#audio_file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+:focus-visible, .button:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+
+#message {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  left: 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-shadow: 0 0 6px #000, 0 0 6px #000;
 }
 
-.select-style {
-    border: 1px solid #ccc;
-    width: 100%;
-    border-radius: 3px;
-    overflow: hidden;
-    background: #fafafa url("img/icon-select.png") no-repeat 90% 50%;
+audio {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  width: calc(100% - 32px);
 }
 
-.select-style select {
-    padding: 5px 8px;
-    width: 130%;
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    background-image: none;
-    -webkit-appearance: none;
-}
-
-.select-style select:focus {
-    outline: none;
+.dropping::after {
+  content: 'Drop to play';
+  position: fixed;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  border: 3px dashed #ff5a32;
+  border-radius: 16px;
+  background: #000c;
+  font-size: 28px;
+  pointer-events: none;
 }
